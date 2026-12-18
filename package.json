@@ -1,0 +1,1 @@
+{"type":"module","private":true,"scripts":{"build":"node build.js","test":"node --test test.js","check":"node --check src/main.js && node --check src/lib.js","start":"node build.js serve"}}

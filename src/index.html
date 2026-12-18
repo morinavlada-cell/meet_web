@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вместе · Планировщик встреч</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4vw;color:#301953;background:linear-gradient(130deg,#faf7ff,#e6dbff);min-height:100vh;font:16px/1.5 system-ui}
+header,form,div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}strong{font-size:23px}section{margin:24px 0;padding:clamp(18px,4vw,36px);background:white;border-radius:26px;box-shadow:0 12px 40px #55229e0c}
+.hero{background:radial-gradient(circle at 95% 120%,#be98ff 21%,transparent 21.3%),radial-gradient(circle at 94% 120%,#9661ea 32%,transparent 32.3%),linear-gradient(110deg,#431690,#733ddb);color:white}
+h1{font-size:clamp(31px,5vw,54px);line-height:1.04;letter-spacing:-.04em;margin:16px 0}h2{margin:0 0 16px}input,button{padding:12px;border:1px solid #dcd0f2;border-radius:12px;font:inherit;max-width:100%;min-width:0}button{cursor:pointer;background:#6530c6;color:white;border:0;font-weight:600}button:hover{background:#48189e}.light,label{background:#f2ecff;color:#5928aa}label{padding:14px;border-radius:14px;display:block;margin:10px 0}input[type=checkbox]{accent-color:#732bd5;width:18px;height:18px}#title,#link,#slots,#list{width:100%}#msg{color:#892459}small{display:block}#people{white-space:pre-line;overflow-wrap:anywhere}h2{overflow-wrap:anywhere}
+</style>
+<header><strong>◈ Вместе</strong><form id="config"><input aria-label="Адрес сервера" id="host" required placeholder="localhost:8080"><button class="light">Сохранить сервер</button></form></header>
+<section class="hero"><small>ПЛАНИРОВЩИК ВСТРЕЧ</small><h1>Когда удобно<br>всем?</h1>Предложите время и соберите голоса.</section>
+<p id="msg" role="status"></p>
+<section id="new"><h2>Новая встреча</h2><form id="create">
+<input id="title" placeholder="Название встречи" required maxlength="100">
+<b>Варианты времени · МСК</b><div id="slots"></div><button id="add" type="button" class="light">＋ Вариант</button><button>Создать встречу →</button></form></section>
+<section id="poll" hidden><h2 id="heading"></h2>
+<input id="link" readonly aria-label="Ссылка на встречу"><div><button id="copy">Копировать ссылку</button><button class="light" id="refresh">Обновить</button><a href="./">Новая встреча</a></div>
+<p id="best"></p><form id="vote"><input required maxlength="50" placeholder="Ваше имя" id="name"><small>Повторный ответ с тем же именем заменит голос. Оставьте все поля пустыми, если время не подходит.</small><div id="list"></div><button>Сохранить голос</button></form><p id="people"></p></section>
+<script type="module" src="main.js"></script></html>
